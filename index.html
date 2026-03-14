@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Minha Lista de Tarefas</title>
+
+<style>
+body{
+font-family: Arial;
+background:#1e1e2f;
+color:white;
+text-align:center;
+}
+
+.container{
+margin-top:50px;
+}
+
+input{
+padding:10px;
+width:200px;
+}
+
+button{
+padding:10px;
+margin:5px;
+border:none;
+color:white;
+cursor:pointer;
+}
+
+.add{background:#4CAF50;}
+.remove{background:#e74c3c;}
+.clear{background:#3498db;}
+
+li{
+background:#2c2c40;
+margin:5px;
+padding:10px;
+list-style:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📝 Lista de Tarefas</h1>
+
+<input id="taskInput" placeholder="Digite uma tarefa">
+
+<br><br>
+
+<button class="add" onclick="addTask()">Adicionar</button>
+<button class="remove" onclick="removeTask()">Remover</button>
+<button class="clear" onclick="clearTasks()">Limpar</button>
+
+<ul id="taskList"></ul>
+
+</div>
+
+<script>
+
+function addTask(){
+
+let input = document.getElementById("taskInput")
+let task = input.value
+
+if(task === "") return
+
+let li = document.createElement("li")
+li.textContent = task
+
+document.getElementById("taskList").appendChild(li)
+
+input.value = ""
+
+}
+
+function removeTask(){
+
+let list = document.getElementById("taskList")
+
+if(list.lastChild){
+list.removeChild(list.lastChild)
+}
+
+}
+
+function clearTasks(){
+document.getElementById("taskList").innerHTML = ""
+}
+
+</script>
+
+</body>
+</html>
